@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Easy Notepad: local-first rich-text notes with optional cloud sync (Vercel + Upstash Redis)",
+  "scripts": {
+    "test": "node --test"
+  },
   "engines": {
     "node": ">=18"
   },

@@ -103,7 +103,7 @@ Five decisions shaped the app. Each is summarized here; the longer write-up, wit
 | Node.js | 18 or later | `package.json` |
 | Notes per sync key | 500 | [docs/API.md](docs/API.md) |
 | Undo history | 80 steps per note (15 for very large notes) | `public/index.html` |
-| Automated tests | None yet | Not applicable |
+| Automated tests | Node built-in test runner (`node --test`), API and static checks, no extra dependencies | `tests/`, `package.json` |
 | Browser support | Not formally tested across a browser matrix. The install prompt uses the `beforeinstallprompt` event (Chromium-based browsers); on iOS, use Add to Home Screen. The service worker and installation need HTTPS | `public/index.html` |
 | Health check | `GET /api/health` reports storage `configured` and Redis `ok` when sync is set up | [docs/API.md](docs/API.md) |
 
@@ -131,6 +131,14 @@ UPSTASH_REDIS_REST_TOKEN=your_redis_rest_token
 
 Never commit `.env` files or expose these credentials.
 
+### Run tests
+
+```bash
+npm test
+```
+
+This runs the automated tests in `tests/` with the Node built-in test runner. No extra dependencies and no Redis are needed: the API tests use an in-memory fake Redis, and the static tests check the manifest, service worker, Vercel config, frontend, and README.
+
 ### Deploy to Vercel
 
 1. Import the repository into Vercel, choose **Other** as the framework preset, and leave the build command empty. `vercel.json` sets `public` as the output directory.
@@ -156,7 +164,6 @@ A sync key is a bearer secret. The shared link carries the key in its URL fragme
 - Sync is per-note last-write-wins, not collaborative editing.
 - Cloud sync is not end-to-end encrypted, and sync keys are bearer secrets.
 - The editor uses `contenteditable` and `document.execCommand`, which is deprecated but widely supported.
-- There are no automated tests yet.
 
 ## Contributing
 
